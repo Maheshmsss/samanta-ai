@@ -1,0 +1,32 @@
+version: "3.9"
+
+# Optional convenience file for local development.
+# Not required to run the project (see README.md for the simpler manual setup),
+# but useful if you prefer a single `docker compose up`.
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - AI_PROVIDER=mock
+      - DATABASE_URL=sqlite:///./samanta.db
+      - CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+    command: npm run dev -- --host 0.0.0.0 --port 5173
+    depends_on:
+      - backend

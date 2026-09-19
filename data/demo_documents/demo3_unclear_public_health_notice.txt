@@ -1,0 +1,7 @@
+PUBLIC HEALTH ADVISORY (FICTIONAL DEMO)
+
+Residents of the affected zone are advised to undertake necessary precautionary measures in accordance with directives issued by the competent health authority in relation to the prevailing situation. Individuals exhibiting symptomatic manifestations are requested to seek consultation at the earliest juncture through appropriate channels as may be designated by the concerned department.
+
+Non-compliance with the herein-stated advisory may result in escalation of the situation and consequent implementation of further restrictive measures as deemed necessary by the authorities.
+
+This is a fictional demo notice created only to test the Samanta AI accessibility auditor. It does not describe a real health event.

@@ -1,0 +1,74 @@
+[
+  {
+    "category": "language_accessibility",
+    "title": "Offer regional-language versions",
+    "content": "Public-facing notices should ideally be available in the main regional/local languages of the audience they serve, in addition to English. Where translation is not immediately possible, a short summary in one or more regional languages helps more people understand the key points.",
+    "source": "Original summary written for Samanta AI, inspired by general plain-language and public communication best practice."
+  },
+  {
+    "category": "language_accessibility",
+    "title": "Avoid unexplained jargon and legal phrasing",
+    "content": "Technical, legal, or bureaucratic terms (e.g. 'requisite', 'stipulated', 'aforementioned') should be replaced with everyday words, or explained in simple terms the first time they appear.",
+    "source": "Original summary written for Samanta AI, inspired by general plain-language principles."
+  },
+  {
+    "category": "readability",
+    "title": "Keep sentences short",
+    "content": "Sentences longer than roughly 20-25 words are harder for many readers to follow. Breaking long sentences into two or three shorter ones usually improves understanding without losing meaning.",
+    "source": "Original summary written for Samanta AI, inspired by general plain-language principles."
+  },
+  {
+    "category": "readability",
+    "title": "Prefer common, everyday words",
+    "content": "Where a simpler, more common word exists (e.g. 'must' instead of 'shall', 'use' instead of 'utilize'), it should generally be preferred in public communication aimed at a broad audience.",
+    "source": "Original summary written for Samanta AI, inspired by general plain-language principles."
+  },
+  {
+    "category": "instruction_clarity",
+    "title": "Use clear, numbered steps",
+    "content": "Application or usage instructions are easier to follow when presented as a short numbered list of concrete actions, rather than as a single dense paragraph.",
+    "source": "Original summary written for Samanta AI."
+  },
+  {
+    "category": "instruction_clarity",
+    "title": "State the deadline and required documents explicitly",
+    "content": "Every notice that requires action should clearly state: what needs to be done, which documents are required, and the exact deadline (date, not just 'within the stipulated period').",
+    "source": "Original summary written for Samanta AI."
+  },
+  {
+    "category": "visual_document_accessibility",
+    "title": "Use headings and short paragraphs",
+    "content": "Breaking content into clearly labeled sections with headings, and keeping paragraphs short, helps readers (including those using screen readers) scan and understand a document faster.",
+    "source": "Original summary written for Samanta AI, inspired by general accessible-document design principles (broadly aligned with the spirit of WCAG structure guidance)."
+  },
+  {
+    "category": "visual_document_accessibility",
+    "title": "Avoid large unbroken blocks of text",
+    "content": "A single dense paragraph with no breaks is difficult to scan visually and can be especially hard for readers with cognitive disabilities or low literacy.",
+    "source": "Original summary written for Samanta AI."
+  },
+  {
+    "category": "digital_accessibility",
+    "title": "Provide an offline or assisted alternative",
+    "content": "When a service depends on an online portal, it should also describe an alternative path (e.g. a helpdesk, phone number, or in-person option) for people with limited digital access or skills.",
+    "source": "Original summary written for Samanta AI."
+  },
+  {
+    "category": "digital_accessibility",
+    "title": "Explain digital steps in plain language",
+    "content": "If applicants must use a website or app, the notice should briefly explain how (e.g. 'go to the website and click Apply'), rather than assuming digital familiarity.",
+    "source": "Original summary written for Samanta AI."
+  },
+  {
+    "category": "information_completeness",
+    "title": "Include contact information",
+    "content": "Every public notice should include a way to ask questions: a phone number, email address, or office location.",
+    "source": "Original summary written for Samanta AI."
+  },
+  {
+    "category": "information_completeness",
+    "title": "State eligibility clearly",
+    "content": "Who can use this service or apply for this benefit should be stated in plain terms near the top of the document.",
+    "source": "Original summary written for Samanta AI."
+  }
+]
