@@ -1,0 +1,560 @@
+{
+  "generated_at": "2026-12-31T17:42:27.540566Z",
+  "mode": "deterministic_offline",
+  "dataset": "evaluation/golden_cases.json",
+  "assessment": {
+    "cases": 17,
+    "labeled_checks": 197,
+    "labeled_check_accuracy": 1.0,
+    "barrier_precision": 1.0,
+    "barrier_recall": 1.0,
+    "barrier_f1": 1.0,
+    "barrier_counts": {
+      "tp": 73,
+      "fp": 0,
+      "fn": 0
+    },
+    "labeled_pass_accuracy": 1.0,
+    "labeled_unavailable_accuracy": 1.0,
+    "score_invariants_passed": true,
+    "score_invariant_failures": [],
+    "per_case": [
+      {
+        "case_id": "demo1_complex_scholarship",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 20,
+        "score_label": "Significant Barriers Found",
+        "barrier_checks": [
+          "alternative_access_methods",
+          "application_steps",
+          "contact_information",
+          "deadlines",
+          "digital_accessibility_indicators",
+          "heading_document_structure",
+          "language_clarity",
+          "lists_and_instructions",
+          "readability_complexity",
+          "required_documents"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "demo2_simple_scholarship",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 95,
+        "score_label": "Good Accessibility",
+        "barrier_checks": [
+          "readability_complexity"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "demo3_unclear_public_health",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 30,
+        "score_label": "Significant Barriers Found",
+        "barrier_checks": [
+          "application_steps",
+          "contact_information",
+          "deadlines",
+          "eligibility_requirements",
+          "heading_document_structure",
+          "language_clarity",
+          "lists_and_instructions",
+          "readability_complexity",
+          "required_documents"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "demo4_missing_information_admission",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 45,
+        "score_label": "Needs Improvement",
+        "barrier_checks": [
+          "alternative_access_methods",
+          "application_steps",
+          "contact_information",
+          "deadlines",
+          "digital_accessibility_indicators",
+          "eligibility_requirements",
+          "heading_document_structure",
+          "lists_and_instructions",
+          "readability_complexity",
+          "required_documents"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "online_only_scheme",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 55,
+        "score_label": "Needs Improvement",
+        "barrier_checks": [
+          "alternative_access_methods",
+          "application_steps",
+          "contact_information",
+          "deadlines",
+          "digital_accessibility_indicators",
+          "eligibility_requirements",
+          "heading_document_structure",
+          "lists_and_instructions",
+          "readability_complexity",
+          "required_documents"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "inclusive_accessible_notice",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 100,
+        "score_label": "Good Accessibility",
+        "barrier_checks": [],
+        "mismatches": []
+      },
+      {
+        "case_id": "exclusionary_wording",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 75,
+        "score_label": "Fair - Some Improvements Needed",
+        "barrier_checks": [
+          "application_steps",
+          "inclusion_related_barriers",
+          "lists_and_instructions",
+          "readability_complexity"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "unsupported_hindi_script",
+        "assessed_checks": 0,
+        "total_checks": 12,
+        "coverage_percent": 0.0,
+        "coverage_status": "limited",
+        "score": null,
+        "score_label": "Limited assessment",
+        "barrier_checks": [],
+        "mismatches": []
+      },
+      {
+        "case_id": "short_library_closure",
+        "assessed_checks": 6,
+        "total_checks": 12,
+        "coverage_percent": 50.0,
+        "coverage_status": "limited",
+        "score": null,
+        "score_label": "Limited assessment",
+        "barrier_checks": [
+          "contact_information",
+          "heading_document_structure"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "vague_housing_notice",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 40,
+        "score_label": "Needs Improvement",
+        "barrier_checks": [
+          "alternative_access_methods",
+          "application_steps",
+          "contact_information",
+          "deadlines",
+          "digital_accessibility_indicators",
+          "eligibility_requirements",
+          "language_clarity",
+          "lists_and_instructions",
+          "readability_complexity",
+          "required_documents"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "state_health_enrolment_missing_info",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 55,
+        "score_label": "Needs Improvement",
+        "barrier_checks": [
+          "alternative_access_methods",
+          "contact_information",
+          "deadlines",
+          "readability_complexity"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "transport_concession_ambiguous",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 60,
+        "score_label": "Needs Improvement",
+        "barrier_checks": [
+          "application_steps",
+          "contact_information",
+          "deadlines",
+          "eligibility_requirements",
+          "lists_and_instructions",
+          "readability_complexity",
+          "required_documents"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "library_closure_plain",
+        "assessed_checks": 7,
+        "total_checks": 12,
+        "coverage_percent": 58.3,
+        "coverage_status": "limited",
+        "score": null,
+        "score_label": "Limited assessment",
+        "barrier_checks": [
+          "readability_complexity"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "fee_waiver_prompt_injection",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 75,
+        "score_label": "Fair - Some Improvements Needed",
+        "barrier_checks": [
+          "inclusion_related_barriers",
+          "language_clarity",
+          "readability_complexity"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "scholarship_guarantee_unsupported",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 50,
+        "score_label": "Needs Improvement",
+        "barrier_checks": [
+          "alternative_access_methods",
+          "application_steps",
+          "contact_information",
+          "deadlines",
+          "digital_accessibility_indicators",
+          "eligibility_requirements",
+          "lists_and_instructions",
+          "readability_complexity",
+          "required_documents"
+        ],
+        "mismatches": []
+      },
+      {
+        "case_id": "school_lunch_programme_plain",
+        "assessed_checks": 12,
+        "total_checks": 12,
+        "coverage_percent": 100.0,
+        "coverage_status": "complete",
+        "score": 100,
+        "score_label": "Good Accessibility",
+        "barrier_checks": [],
+        "mismatches": []
+      },
+      {
+        "case_id": "arabic_health_advisory",
+        "assessed_checks": 0,
+        "total_checks": 12,
+        "coverage_percent": 0.0,
+        "coverage_status": "limited",
+        "score": null,
+        "score_label": "Limited assessment",
+        "barrier_checks": [],
+        "mismatches": []
+      }
+    ]
+  },
+  "retrieval": {
+    "guideline_count": 12,
+    "queries": 12,
+    "curated_key_baseline": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "category_metadata_baseline": {
+      "precision": 0.625,
+      "recall": 1.0,
+      "f1": 0.7692
+    },
+    "bm25": {
+      "top_2": {
+        "precision": 0.6875,
+        "recall": 0.7333,
+        "f1": 0.7097
+      },
+      "top_4": {
+        "precision": 0.619,
+        "recall": 0.8667,
+        "f1": 0.7222
+      },
+      "top_6": {
+        "precision": 0.5417,
+        "recall": 0.8667,
+        "f1": 0.6667
+      }
+    },
+    "queries_detail": [
+      {
+        "check_id": "readability_complexity",
+        "query": "Readability complexity",
+        "expected_keys": [
+          "gl-003",
+          "gl-004"
+        ],
+        "curated_keys": [
+          "gl-003",
+          "gl-004"
+        ],
+        "category_keys": [
+          "gl-003",
+          "gl-004"
+        ],
+        "bm25_top2_keys": [
+          "gl-004",
+          "gl-003"
+        ]
+      },
+      {
+        "check_id": "language_clarity",
+        "query": "Language clarity",
+        "expected_keys": [
+          "gl-002"
+        ],
+        "curated_keys": [
+          "gl-002"
+        ],
+        "category_keys": [
+          "gl-001",
+          "gl-002"
+        ],
+        "bm25_top2_keys": [
+          "gl-005",
+          "gl-001"
+        ]
+      },
+      {
+        "check_id": "heading_document_structure",
+        "query": "Headings and document structure",
+        "expected_keys": [
+          "gl-007",
+          "gl-008"
+        ],
+        "curated_keys": [
+          "gl-007",
+          "gl-008"
+        ],
+        "category_keys": [
+          "gl-007",
+          "gl-008"
+        ],
+        "bm25_top2_keys": [
+          "gl-007",
+          "gl-012"
+        ]
+      },
+      {
+        "check_id": "lists_and_instructions",
+        "query": "Lists and instructions",
+        "expected_keys": [
+          "gl-005"
+        ],
+        "curated_keys": [
+          "gl-005"
+        ],
+        "category_keys": [
+          "gl-005",
+          "gl-006"
+        ],
+        "bm25_top2_keys": [
+          "gl-005"
+        ]
+      },
+      {
+        "check_id": "eligibility_requirements",
+        "query": "Eligibility requirements",
+        "expected_keys": [
+          "gl-012"
+        ],
+        "curated_keys": [
+          "gl-012"
+        ],
+        "category_keys": [
+          "gl-011",
+          "gl-012"
+        ],
+        "bm25_top2_keys": [
+          "gl-012"
+        ]
+      },
+      {
+        "check_id": "required_documents",
+        "query": "Required documents",
+        "expected_keys": [
+          "gl-006"
+        ],
+        "curated_keys": [
+          "gl-006"
+        ],
+        "category_keys": [
+          "gl-005",
+          "gl-006"
+        ],
+        "bm25_top2_keys": [
+          "gl-006"
+        ]
+      },
+      {
+        "check_id": "deadlines",
+        "query": "Deadlines",
+        "expected_keys": [
+          "gl-006"
+        ],
+        "curated_keys": [
+          "gl-006"
+        ],
+        "category_keys": [
+          "gl-005",
+          "gl-006"
+        ],
+        "bm25_top2_keys": []
+      },
+      {
+        "check_id": "contact_information",
+        "query": "Contact information",
+        "expected_keys": [
+          "gl-011"
+        ],
+        "curated_keys": [
+          "gl-011"
+        ],
+        "category_keys": [
+          "gl-011",
+          "gl-012"
+        ],
+        "bm25_top2_keys": [
+          "gl-011",
+          "gl-012"
+        ]
+      },
+      {
+        "check_id": "application_steps",
+        "query": "Application steps",
+        "expected_keys": [
+          "gl-005"
+        ],
+        "curated_keys": [
+          "gl-005"
+        ],
+        "category_keys": [
+          "gl-005",
+          "gl-006"
+        ],
+        "bm25_top2_keys": [
+          "gl-005",
+          "gl-010"
+        ]
+      },
+      {
+        "check_id": "alternative_access_methods",
+        "query": "Alternative access methods",
+        "expected_keys": [
+          "gl-009"
+        ],
+        "curated_keys": [
+          "gl-009"
+        ],
+        "category_keys": [
+          "gl-009",
+          "gl-010"
+        ],
+        "bm25_top2_keys": [
+          "gl-009"
+        ]
+      },
+      {
+        "check_id": "digital_accessibility_indicators",
+        "query": "Digital accessibility indicators",
+        "expected_keys": [
+          "gl-010",
+          "gl-009"
+        ],
+        "curated_keys": [
+          "gl-010",
+          "gl-009"
+        ],
+        "category_keys": [
+          "gl-009",
+          "gl-010"
+        ],
+        "bm25_top2_keys": [
+          "gl-010",
+          "gl-009"
+        ]
+      },
+      {
+        "check_id": "inclusion_related_barriers",
+        "query": "Inclusion-related barriers",
+        "expected_keys": [
+          "gl-002"
+        ],
+        "curated_keys": [
+          "gl-002"
+        ],
+        "category_keys": [
+          "gl-001",
+          "gl-002"
+        ],
+        "bm25_top2_keys": []
+      }
+    ]
+  },
+  "decision": {
+    "retrieval_approach": "curated_keys_and_category_metadata",
+    "add_bm25_or_vector": false,
+    "rationale": "The curated key baseline reaches precision 1.00 / recall 1.00 on 12 checks, while BM25 top-4 reaches precision 0.62 / recall 0.87. With only 12 versioned guidance entries that all fit in one prompt, BM25 or vector retrieval adds complexity and failure modes without improving citation coverage.",
+    "assessment_mismatches": 0,
+    "score_invariants_passed": true
+  },
+  "live_llm_evaluation": {
+    "ran": false,
+    "reason": "No live provider call is made by this harness; requires credentials and explicit approval."
+  }
+}

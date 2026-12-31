@@ -1,21 +1,10 @@
-import { createContext, useContext, useState } from "react";
-
-const AnalysisContext = createContext(null);
+import { useMemo, useState } from "react";
+import AnalysisContext from "./analysis-context";
 
 export function AnalysisProvider({ children }) {
   const [analysis, setAnalysis] = useState(null);
-
+  const value = useMemo(() => ({ analysis, setAnalysis }), [analysis]);
   return (
-    <AnalysisContext.Provider value={{ analysis, setAnalysis }}>
-      {children}
-    </AnalysisContext.Provider>
+    <AnalysisContext.Provider value={value}>{children}</AnalysisContext.Provider>
   );
-}
-
-export function useAnalysis() {
-  const ctx = useContext(AnalysisContext);
-  if (!ctx) {
-    throw new Error("useAnalysis must be used within an AnalysisProvider");
-  }
-  return ctx;
 }

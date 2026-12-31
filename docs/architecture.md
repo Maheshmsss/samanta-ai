@@ -1,151 +1,36 @@
 # Architecture
 
-## Pipeline Overview
+> This page has been superseded by [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md),
+> which reflects the current platform (twelve deterministic checks, provider fallback,
+> capability-token access, coverage-gated scoring, versioned guidance, and evaluation
+> harness). The summary below is kept for quick orientation.
 
 ```
 INPUT (PDF or pasted text)
-  │
-  ▼
-PDF/Text Extraction        (backend/app/services/pdf_service.py — PyMuPDF)
-  │
-  ▼
-Text Cleaning               (whitespace normalization, structure preserved)
-  │
-  ▼
-Deterministic NLP Analysis  (backend/app/services/nlp_service.py)
-  │   - Flesch Reading Ease / Flesch-Kincaid Grade (custom, dependency-light implementation)
-  │   - Sentence length, difficult-word ratio
-  │   - Structure signals: headings, lists, contact info, deadlines, online-only language
-  ▼
-AI / LLM Analysis           (backend/app/services/ai_service.py)
-  │   - "mock" provider: deterministic, built from the NLP + structure signals above
-  │   - "llm" provider: OpenAI-compatible Chat Completions API, strict JSON schema
-  ▼
-Barrier Classification      (AIAnalysisOutput.barriers — Pydantic-validated)
-  │
-  ▼
-RAG / Guideline Retrieval   (backend/app/services/rag_service.py)
-  │   - Local JSON knowledge base of short, original accessibility guidance
-  │   - Keyword/category-based retrieval (see "RAG Design" below)
-  ▼
-Explainable Scoring         (backend/app/services/scoring_service.py — pure Python)
-  │
-  ▼
-Recommendations + Simplified Language Suggestions
-  │
-  ▼
-Explainable Report (API response + frontend Results/Report pages)
+  └─ PDF extraction / text cleaning        backend/app/services/pdf_service.py (PyMuPDF)
+       └─ Deterministic 12-check engine    backend/app/ai/deterministic.py + services/nlp_service.py
+            └─ Optional LLM provider       backend/app/ai/groq_provider.py (Groq) / legacy_provider.py
+                 └─ Evidence + guideline verification   backend/app/services/ai_service.py
+                      └─ Coverage-gated scoring           backend/app/services/scoring_service.py
+                           └─ Persist Analysis + Barriers + capability token hash
+                                └─ FastAPI response (provenance, coverage, checks, findings)
 ```
 
-## Separation of Concerns
+- **Frontend:** React 19 + Vite + Tailwind SPA, routes `/analyze`, `/report/:analysisId`,
+  `/history`, `/about`, `/responsible-ai`; localStorage history/token store; HTML/JSON
+  export and print.
+- **Backend:** FastAPI on Python 3.12, SQLAlchemy + Alembic on SQLite, modular providers
+  with strict schema and recorded fallback provenance, privacy-safe LangSmith tracing,
+  structured JSON logs, in-process metrics and rate limiting.
+- **Guidance:** twelve versioned Samanta guidance entries (`data/guidelines/guidelines.json`),
+  validated on citation; curated key mapping + category metadata retrieval (no
+  BM25/vector store by evaluation decision).
+- **Evaluation:** `evaluation/evaluate.py` offline deterministic harness and retrieval
+  comparison.
+- **Deployment:** container images for backend/frontend, `docker-compose.yml` for a
+  production-like local stack, Azure Static Web Apps + managed Linux container target,
+  GitHub Actions CI.
 
-The project deliberately separates:
-
-- **A. Deterministic checks** — `nlp_service.py`. Pure statistics and regex-based structure
-  heuristics. No AI involved. Always available, fast, free, reproducible.
-- **B. AI/LLM analysis** — `ai_service.py`. Produces *findings* (barriers, missing info,
-  simplification suggestions) as structured JSON, validated with Pydantic
-  (`AIAnalysisOutput`). Never trusted blindly — malformed responses trigger a safe fallback.
-- **C. Scoring** — `scoring_service.py`. A pure, deterministic Python function that turns a
-  list of structured barrier findings into a 0–100 score. The AI never calculates the score
-  itself.
-- **D. Recommendations** — produced by the AI service, but grounded by retrieved guidance
-  from the RAG service where possible.
-
-This separation means: even if an LLM is unavailable or hallucinates, deterministic checks
-and score calculation continue to work, and the system degrades gracefully.
-
-## RAG Design
-
-Samanta AI implements a lightweight, explainable RAG pipeline:
-
-```
-user document
-    │
-    ▼
-barrier category identified (deterministic checks + AI)
-    │
-    ▼
-retrieve_guidelines_for_category(category)   — backend/app/services/rag_service.py
-    │
-    ▼
-guideline text included in LLM prompt / used to enrich reasoning text
-    │
-    ▼
-recommendation generated (grounded in guidance, not just model memory)
-```
-
-For this prototype, retrieval is a simple **category-match lookup** against a small local
-JSON knowledge base (`data/guidelines/guidelines.json`, ~12 short entries covering all six
-barrier categories) rather than a full vector database. This is a deliberate simplification
-appropriate for a prototype's knowledge base size. The retrieval function
-(`retrieve_guidelines_for_category`) is written as a clean, swappable interface — it can be
-upgraded to embeddings/vector search (e.g. FAISS, pgvector) later without changing any
-calling code.
-
-## Structured AI Output Contract
-
-All AI providers (mock or real LLM) must return an object matching this schema
-(`backend/app/schemas/analysis.py::AIAnalysisOutput`):
-
-```json
-{
-  "document_summary": "...",
-  "barriers": [
-    {
-      "category": "readability",
-      "severity": "high",
-      "title": "...",
-      "description": "...",
-      "evidence": "...",
-      "recommendation": "..."
-    }
-  ],
-  "missing_information": ["..."],
-  "simplification_suggestions": [{"original": "...", "simplified": "..."}],
-  "overall_reasoning": "...",
-  "confidence": 0.82
-}
-```
-
-If the real LLM returns invalid JSON or a response that fails Pydantic validation, the
-backend logs a warning and transparently falls back to the deterministic mock analysis
-instead of crashing (`ai_service.py::_llm_analyze`).
-
-## Scoring Formula
-
-```
-score = 100
-for each barrier category (only the WORST severity per category counts):
-    score -= deduction[category][severity]
-score = clamp(score, 0, 100)
-```
-
-| Category | Low | Medium | High |
-|---|---|---|---|
-| Language accessibility | -5 | -10 | -20 |
-| Readability | -5 | -10 | -20 |
-| Instruction clarity | -5 | -10 | -20 |
-| Visual/document accessibility | -5 | -10 | -15 |
-| Digital accessibility | -5 | -10 | -15 |
-| Information completeness | -5 | -10 | -15 |
-
-## Database Schema
-
-- **Analysis** — id, filename, input_type, extracted_text, score, summary,
-  overall_reasoning, confidence, ai_mode, missing_information_json,
-  simplification_suggestions_json, created_at
-- **Barrier** — id, analysis_id (FK), category, severity, title, description, evidence,
-  recommendation
-- **Guideline** — id, category, title, content, source
-
-## Data Flow (request lifecycle)
-
-1. Frontend sends `multipart/form-data` with either a `file` or `text` field to
-   `POST /api/analyze`.
-2. Backend validates input (file type, size, non-empty text).
-3. PDF text is extracted (if applicable) and cleaned.
-4. `ai_service.analyze_document()` runs the mock or LLM pipeline, informed by RAG guidance.
-5. `scoring_service.calculate_score()` computes the final score from structured barriers.
-6. Results are persisted to SQLite and returned as JSON.
-7. Frontend stores the result in React context and renders Results/Report pages.
+See also: `SECURITY_AND_PRIVACY.md`, `SCORING_METHODOLOGY.md`, `RAG_AND_GUIDELINES.md`,
+`AI_PROVENANCE.md`, `AI_PROVIDER_AND_GROQ.md`, `TESTING_AND_EVALUATION.md`,
+`DEPLOYMENT.md`, `DECISIONS.md`, `OPERATIONS_RUNBOOK.md`, `IMPLEMENTATION_ROADMAP.md`.

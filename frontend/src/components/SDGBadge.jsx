@@ -13,7 +13,7 @@ export default function SDGBadge({ compact = false }) {
       </div>
       <div>
         <p className="font-bold leading-tight">SDG 10</p>
-        <p className="text-xs leading-tight text-white/90">Reduced Inequalities</p>
+        <p className="text-xs leading-tight text-white">Reduced Inequalities</p>
       </div>
     </div>
   );

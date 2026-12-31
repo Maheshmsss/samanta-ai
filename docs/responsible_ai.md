@@ -9,84 +9,114 @@ evaluating documents, instructions, and service design for accessibility barrier
 
 ## Fairness
 
-- All analysis targets the **document/service**, not any individual or group of people.
-- The barrier categories (language, readability, instructions, structure, digital access,
-  completeness) are properties of the *content*, defined independently of who reads it.
-- The system does not collect or use any demographic or personal information about end
-  users of the audited service.
+- All analysis targets the **document/service**, not any individual or group.
+- The six barrier categories (language accessibility, readability, instruction clarity,
+  visual/document accessibility, digital accessibility, information completeness) are
+  properties of the *content*.
+- The system does not collect demographics or personal data about readers of the audited
+  service.
+- The deterministic engine only covers English text; documents in unsupported scripts
+  are reported as **not assessed** rather than guessed at.
 
-## Transparency
+## Transparency and provenance
 
-- Every barrier finding includes **evidence** (a statistic or excerpt from the document) and
-  a plain-language **description** of why it was flagged.
-- The **accessibility score is always calculated by deterministic Python code**
-  (`scoring_service.py`) from structured findings — never invented or estimated by an AI
-  model. This makes results explainable and reproducible: the same barriers always produce
-  the same score.
-- The system clearly labels which mode produced a result: `"DEMO MODE"` (deterministic,
-  offline) vs a real AI provider, both in the API (`ai_mode` field) and in the UI.
+- Every finding records how it was produced: `detection_method` (`deterministic_rule` or
+  `llm:<provider>`), `assessment_status` (`observed`/`inferred`), `evidence_strength`,
+  optional locatable `evidence`, `location`, and validated guidance citations.
+- Every report records `requested_provider`, `actual_provider`, `model_name`,
+  `fallback_flag`, `fallback_reason`, `analysis_status`, latency, and token usage.
+  Deterministic fallback is never presented as a live model result.
+- The score is **always** computed by deterministic Python code in
+  `scoring_service.py` from validated findings and check coverage — never by an LLM.
+- **Coverage is separate from score.** Below 70% check coverage, no numeric score is
+  shown: the label is **"Limited assessment"**. A score of 100 requires 100% coverage.
+- Model-reported confidence is not requested, ignored if returned, and returned as
+  `null`. It never affects scoring.
+- Retrieved guidance entries are labelled `guidance_type: "samanta_guidance"`. They are
+  versioned Samanta guidance, **not** legal or WCAG standards or certification.
 
-## Privacy
+## Privacy and retention
 
-- Documents may contain sensitive organizational information. Samanta AI:
-  - Validates file type and size before processing.
-  - Sanitizes filenames.
-  - Does not execute uploaded files.
-  - Avoids logging full document content (only metadata/warnings are logged).
-  - Stores only what is needed to redisplay a report (extracted text, score, findings) — no
-    personal data about individual end users of the audited service is collected.
-- In a production deployment, stored documents/analyses should be given a retention limit
-  (e.g., auto-deleted after a configurable period) — this prototype does not implement
-  automatic deletion, and that limitation is stated explicitly here.
-- The in-app Analyze page includes a privacy notice asking users not to upload documents
-  containing other people's personal data.
+- Reports are anonymous and protected by a high-entropy capability token. Only the
+  token's SHA-256 hash is stored; the plaintext token is returned once and kept in the
+  browser's localStorage, never in URLs. Tokens are sent only in the `X-Report-Token`
+  header. There is no public report listing.
+- Reports expire after **24 hours by default** (`REPORT_TTL_HOURS`) via a background
+  purge loop, startup purge, and opportunistic deletion on access. Users can delete a
+  report explicitly at any time.
+- Uploads are validated (PDF signature, encryption check, page and size limits) and
+  filenames sanitised. Files are never executed or stored on disk — only cleaned text is
+  stored in the database with the report.
+- Logs are structured JSON containing operational metadata only; document text, prompts,
+  evidence, capability tokens, and API keys are never logged.
+- When LangSmith tracing is enabled, inputs and outputs are hidden and only whitelisted
+  metadata is sent. Tracing is off by default.
+- In Groq/legacy modes, document text is sent to that external provider to generate
+  findings; disclose this to users. Deterministic mode makes no external calls.
+- Do not paste documents containing other people's personal data without a lawful basis.
 
-## Human Oversight
+## Human oversight
 
-- AI-generated recommendations are explicitly framed as **suggestions for review**, not
-  instructions to be applied automatically.
-- The README, About page, and Results page all state that a qualified human should review
-  findings before an organization changes an official service, notice, or form.
-- Samanta AI does not auto-publish, auto-translate, or auto-replace any organization's real
-  documents — it only produces a report.
+- Findings and recommendations are decision support, not instructions to change an
+  official service automatically.
+- The improvement assistant rewrites only a selected excerpt, never modifies the stored
+  report or original document, verifies that dates, numbers, amounts, contacts, and URLs
+  survive the rewrite, and flags human review when verification fails, when a placeholder
+  for missing information was added, or when no safe rewrite exists.
+- The UI, API, and exported reports show provenance, coverage, and check status so a
+  reviewer can verify or dismiss findings.
+- Samanta AI does not auto-publish, auto-translate, or replace real documents.
 
 ## Limitations
 
-- Automated readability and structure heuristics are a simplification of what makes a
-  document genuinely accessible; they cannot fully capture the experience of a real reader.
-- The DEMO MODE (mock AI) is a deterministic, rule-based analysis — it is transparent and
-  reproducible, but less nuanced than a real LLM.
-- The real LLM mode is more nuanced but is still a statistical model and can occasionally
-  produce inaccurate or incomplete findings; this is why its output is always validated and,
-  if invalid, safely replaced with the demo analysis instead of surfacing broken output.
-- Samanta AI does not verify legal or regulatory accessibility compliance (e.g. WCAG
-  conformance, government accessibility mandates) — it provides a helpful first-pass signal,
-  not a certification.
-- The system does not perform real translation into regional languages; it can flag where a
-  regional-language version may be needed.
+- Automated readability/structure heuristics simplify what makes a document accessible;
+  they cannot capture real reader experience.
+- The deterministic engine uses twelve rule checks over English text and can miss subtle
+  semantic barriers; an LLM adds nuance but is still a statistical model and its
+  findings require human validation.
+- LLM findings are accepted only when their quoted evidence is found in the document;
+  otherwise they are discarded. Guideline keys are validated against the knowledge base.
+- Flesch readability formulas were developed for general English and may be less
+  accurate for Indian English, code-mixed, or regional-language text.
+- The tool does not perform translation into regional languages; it flags where a
+  regional-language version may be needed (and notes unsupported scripts as not
+  assessed).
+- The tool does not verify legal/regulatory accessibility compliance (e.g. WCAG
+  conformance, government mandates), does not inspect PDF tagging or screen-reader
+  operability, and is not a certification. It is a helpful first-pass signal.
 
 ## Bias
 
-- Readability formulas (Flesch Reading Ease / Flesch-Kincaid) were originally developed for
-  general English text and may be less accurate for Indian English, code-mixed text, or
-  translated/regional-language content.
-- LLMs (when used in "llm" mode) may have uneven performance across languages, dialects, and
-  writing styles, and may reflect biases present in their training data.
-- These limitations are disclosed here and in the in-app About/Responsible AI pages rather
-  than hidden.
+- Readability formulas and English-only rules can disadvantage or under-serve documents
+  written in other languages or dialects; disclosing this is why unsupported scripts get
+  no score and coverage is shown explicitly.
+- LLMs may perform unevenly across languages, dialects, and writing styles and may carry
+  training-data biases. Prompt guidance and evidence verification reduce unsupported
+  claims but do not eliminate bias.
+- Guidance entries are authored practical recommendations, not an authoritative legal
+  standard.
 
-## Confidence
+## Evaluation honesty
 
-- Every AI analysis includes a `confidence` value (0.0–1.0).
-- The UI displays this confidence alongside the reasoning, and explicitly recommends human
-  review rather than presenting findings as guaranteed facts.
-- Findings are always labeled with their source category and evidence so a reviewer can
-  quickly verify or dismiss them.
+- Deterministic evaluation results (`docs/TESTING_AND_EVALUATION.md`) come from 17
+  synthetic/hand-labelled cases authored alongside the rules; they validate intended rule
+  behaviour and scoring invariants on that set, not universal accuracy.
+- A live Groq evaluation ran on 15 synthetic cases (two unsupported-script cases
+  excluded): LLM category precision 0.6977, recall 0.8571, F1 0.7692, exact category-set
+  accuracy 0.2667, and repeat-run consistency mean Jaccard 0.5833. Accepted evidence
+  quotes were independently verified (52/52), and prompt-injection/leak checks passed,
+  but false positives and run-to-run variation are material limitations. LLM findings
+  are treated as advisory leads, while deterministic checks and scoring remain the
+  stable core.
+- Automated accessibility checks and unit/E2E tests passed locally, but manual
+  screen-reader, human keyboard, cross-browser, and zoom/reflow checks have not been
+  performed and are needed before making accessibility conformance claims.
+- Metrics reported in documentation are measured outputs from the harness and test
+  suites; no unsupported accuracy claims are made.
 
-## What This System Does Not Do
+## What this system does not do
 
 - It does not diagnose, classify, or label any person.
 - It does not claim to guarantee full accessibility.
-- It does not replace accessibility experts, legal review, or usability testing with real,
-  diverse users.
-- It does not claim unsupported accuracy statistics or research findings.
+- It does not replace accessibility experts, legal review, or usability testing with
+  diverse real users.
