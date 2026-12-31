@@ -100,9 +100,19 @@ def test_analyze_with_scanned_blank_pdf_returns_friendly_error():
 def test_get_analysis_after_creation():
     payload = {"text": "Students must upload the required documents on the website before the deadline."}
     create_response = client.post("/api/analyze", data=payload)
-    analysis_id = create_response.json()["analysis_id"]
+    body = create_response.json()
+    analysis_id = body["analysis_id"]
+    token = body["capability_token"]
+    assert token
 
-    get_response = client.get(f"/api/analysis/{analysis_id}")
+    # Intentional Phase 2 security change: the report UUID alone is not authorization.
+    unauthorized = client.get(f"/api/analysis/{analysis_id}")
+    assert unauthorized.status_code == 404
+
+    get_response = client.get(
+        f"/api/analysis/{analysis_id}",
+        headers={"X-Report-Token": token},
+    )
     assert get_response.status_code == 200
     assert get_response.json()["analysis_id"] == analysis_id
 

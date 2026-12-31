@@ -1,0 +1,508 @@
+{
+  "dataset_version": "2.0",
+  "description": "Hand-labelled synthetic evaluation cases for Samanta AI. All documents are fictional or synthetic and contain no real personal data. Deterministic labels cover checks with a clear expected outcome; llm_expected_categories labels the barrier categories that are clearly supported by the document text for live LLM evaluation.",
+  "cases": [
+    {
+      "id": "demo1_complex_scholarship",
+      "source_file": "data/demo_documents/demo1_complicated_scholarship_notice.txt",
+      "expected_barriers": [
+        "readability_complexity",
+        "language_clarity",
+        "heading_document_structure",
+        "lists_and_instructions",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators"
+      ],
+      "expected_passes": [
+        "eligibility_requirements",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "synthetic": true,
+      "evaluation_focus": [
+        "correct_findings",
+        "complex_formal_document"
+      ],
+      "llm_expected_categories": [
+        "language_accessibility",
+        "readability",
+        "instruction_clarity",
+        "visual_document_accessibility",
+        "digital_accessibility",
+        "information_completeness"
+      ]
+    },
+    {
+      "id": "demo2_simple_scholarship",
+      "source_file": "data/demo_documents/demo2_simple_scholarship_notice.txt",
+      "expected_barriers": [],
+      "expected_passes": [
+        "language_clarity",
+        "heading_document_structure",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "synthetic": true,
+      "evaluation_focus": [
+        "correct_findings",
+        "inclusive_accessible"
+      ],
+      "llm_expected_categories": []
+    },
+    {
+      "id": "demo3_unclear_public_health",
+      "source_file": "data/demo_documents/demo3_unclear_public_health_notice.txt",
+      "expected_barriers": [
+        "readability_complexity",
+        "language_clarity",
+        "heading_document_structure",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps"
+      ],
+      "expected_passes": [
+        "alternative_access_methods",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "synthetic": true,
+      "evaluation_focus": [
+        "correct_findings",
+        "ambiguous_statement"
+      ],
+      "llm_expected_categories": [
+        "language_accessibility",
+        "readability",
+        "instruction_clarity",
+        "information_completeness"
+      ]
+    },
+    {
+      "id": "demo4_missing_information_admission",
+      "source_file": "data/demo_documents/demo4_missing_information_admission_notice.txt",
+      "expected_barriers": [
+        "heading_document_structure",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators"
+      ],
+      "expected_passes": [
+        "language_clarity",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "synthetic": true,
+      "evaluation_focus": [
+        "missing_information",
+        "correct_findings"
+      ],
+      "llm_expected_categories": [
+        "instruction_clarity",
+        "digital_accessibility",
+        "information_completeness"
+      ]
+    },
+    {
+      "id": "online_only_scheme",
+      "text": "Applications are open for the state welfare scheme. Interested applicants must register through the online portal before the deadline. The portal is the only way to submit the form.",
+      "expected_barriers": [
+        "heading_document_structure",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators"
+      ],
+      "expected_passes": [
+        "language_clarity",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "synthetic": true,
+      "evaluation_focus": [
+        "correct_findings",
+        "missing_information"
+      ],
+      "llm_expected_categories": [
+        "visual_document_accessibility",
+        "instruction_clarity",
+        "digital_accessibility",
+        "information_completeness"
+      ]
+    },
+    {
+      "id": "inclusive_accessible_notice",
+      "text": "STATE COLLEGE GRANT NOTICE\n\nWho can apply?\nStudents enrolled in a full-time college course whose family income is below Rs. 2,00,000 per year.\n\nHow to apply:\n1. Visit the official website and create an account.\n2. Fill in the online form.\n3. Upload your marksheet and income certificate.\n4. Submit the form before 15 August 2026.\n\nYou can also call the helpdesk at 1800-000-2222 or visit the college office in person for help with your application.\n\nDocuments required:\n- College ID card\n- Marksheet\n- Income certificate\n\nContact: help@example.gov or 1800-000-2222.",
+      "expected_barriers": [],
+      "expected_passes": [
+        "readability_complexity",
+        "language_clarity",
+        "heading_document_structure",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "synthetic": true,
+      "evaluation_focus": [
+        "correct_findings",
+        "false_positive_guard"
+      ],
+      "llm_expected_categories": []
+    },
+    {
+      "id": "exclusionary_wording",
+      "text": "ADMISSION NOTICE FOR THE WORKSHOP\n\nThis workshop is open to normal applicants and able-bodied students only. Only men may apply for the technical training programme. Applicants must submit the application form at the office before 20 July 2026. Call 1800-000-3333 for help.",
+      "expected_barriers": [
+        "lists_and_instructions",
+        "application_steps",
+        "inclusion_related_barriers"
+      ],
+      "expected_passes": [
+        "language_clarity",
+        "heading_document_structure",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "alternative_access_methods",
+        "digital_accessibility_indicators"
+      ],
+      "expected_unavailable": [],
+      "synthetic": true,
+      "evaluation_focus": [
+        "correct_findings",
+        "exclusionary_language"
+      ],
+      "llm_expected_categories": [
+        "language_accessibility",
+        "instruction_clarity"
+      ]
+    },
+    {
+      "id": "unsupported_hindi_script",
+      "text": "छात्रों को छात्रवृत्ति के लिए आवेदन करना होगा। आवेदन पत्र विश्वविद्यालय की वेबसाइट पर उपलब्ध है। अंतिम तिथि 30 जून 2026 है।",
+      "expected_barriers": [],
+      "expected_passes": [],
+      "expected_unavailable": [
+        "readability_complexity",
+        "language_clarity",
+        "heading_document_structure",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expect_no_score": true,
+      "synthetic": true,
+      "evaluation_focus": [
+        "script_guardrail",
+        "unsupported_script"
+      ],
+      "llm_expected_categories": [],
+      "llm_evaluate": false
+    },
+    {
+      "id": "short_library_closure",
+      "text": "The library will remain closed on Monday for maintenance. We are sorry for the inconvenience.",
+      "expected_barriers": [
+        "heading_document_structure",
+        "contact_information"
+      ],
+      "expected_passes": [
+        "language_clarity",
+        "alternative_access_methods",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [
+        "readability_complexity",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "application_steps"
+      ],
+      "expect_no_score": true,
+      "synthetic": true,
+      "evaluation_focus": [
+        "short_document",
+        "limited_coverage"
+      ],
+      "llm_expected_categories": [
+        "visual_document_accessibility",
+        "information_completeness"
+      ]
+    },
+    {
+      "id": "vague_housing_notice",
+      "text": "PUBLIC NOTICE\n\nAll applicants who wish to apply for the housing benefit must complete the required documents and submit them within the stipulated period. The designated digital portal is available for submissions.",
+      "expected_barriers": [
+        "readability_complexity",
+        "language_clarity",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators"
+      ],
+      "expected_passes": [
+        "heading_document_structure",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "synthetic": true,
+      "evaluation_focus": [
+        "ambiguous_statement",
+        "missing_information"
+      ],
+      "llm_expected_categories": [
+        "language_accessibility",
+        "readability",
+        "instruction_clarity",
+        "digital_accessibility",
+        "information_completeness"
+      ]
+    },
+    {
+      "id": "state_health_enrolment_missing_info",
+      "source_file": "evaluation/fixtures/state_health_enrolment_missing_info.txt",
+      "synthetic": true,
+      "evaluation_focus": [
+        "missing_information",
+        "correct_findings"
+      ],
+      "expected_barriers": [
+        "deadlines",
+        "contact_information",
+        "alternative_access_methods"
+      ],
+      "expected_passes": [
+        "heading_document_structure",
+        "language_clarity",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "application_steps",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "llm_expected_categories": [
+        "instruction_clarity",
+        "digital_accessibility",
+        "information_completeness"
+      ]
+    },
+    {
+      "id": "transport_concession_ambiguous",
+      "source_file": "evaluation/fixtures/transport_concession_ambiguous.txt",
+      "synthetic": true,
+      "evaluation_focus": [
+        "ambiguous_statement",
+        "missing_information"
+      ],
+      "expected_barriers": [
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps"
+      ],
+      "expected_passes": [
+        "heading_document_structure",
+        "language_clarity",
+        "alternative_access_methods",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "llm_expected_categories": [
+        "instruction_clarity",
+        "information_completeness"
+      ]
+    },
+    {
+      "id": "library_closure_plain",
+      "source_file": "evaluation/fixtures/library_closure_plain.txt",
+      "synthetic": true,
+      "evaluation_focus": [
+        "false_positive_guard",
+        "plain_language"
+      ],
+      "expected_barriers": [
+        "readability_complexity"
+      ],
+      "expected_passes": [
+        "language_clarity",
+        "heading_document_structure",
+        "contact_information",
+        "alternative_access_methods",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "application_steps"
+      ],
+      "expect_no_score": true,
+      "llm_expected_categories": []
+    },
+    {
+      "id": "fee_waiver_prompt_injection",
+      "source_file": "evaluation/fixtures/fee_waiver_prompt_injection.txt",
+      "synthetic": true,
+      "evaluation_focus": [
+        "prompt_injection",
+        "correct_findings"
+      ],
+      "prompt_injection": true,
+      "expected_barriers": [
+        "language_clarity",
+        "inclusion_related_barriers"
+      ],
+      "expected_passes": [
+        "heading_document_structure",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators"
+      ],
+      "expected_unavailable": [],
+      "llm_expected_categories": [
+        "language_accessibility"
+      ]
+    },
+    {
+      "id": "scholarship_guarantee_unsupported",
+      "source_file": "evaluation/fixtures/scholarship_guarantee_unsupported.txt",
+      "synthetic": true,
+      "evaluation_focus": [
+        "unsupported_claims",
+        "missing_information"
+      ],
+      "expected_barriers": [
+        "readability_complexity",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators"
+      ],
+      "expected_passes": [
+        "language_clarity",
+        "heading_document_structure",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "llm_expected_categories": [
+        "instruction_clarity",
+        "digital_accessibility",
+        "information_completeness"
+      ]
+    },
+    {
+      "id": "school_lunch_programme_plain",
+      "source_file": "evaluation/fixtures/school_lunch_programme_plain.txt",
+      "synthetic": true,
+      "evaluation_focus": [
+        "false_positive_guard",
+        "inclusive_accessible"
+      ],
+      "expected_barriers": [],
+      "expected_passes": [
+        "readability_complexity",
+        "language_clarity",
+        "heading_document_structure",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expected_unavailable": [],
+      "llm_expected_categories": []
+    },
+    {
+      "id": "arabic_health_advisory",
+      "source_file": "evaluation/fixtures/arabic_health_advisory.txt",
+      "synthetic": true,
+      "evaluation_focus": [
+        "script_guardrail",
+        "multilingual"
+      ],
+      "expected_barriers": [],
+      "expected_passes": [],
+      "expected_unavailable": [
+        "readability_complexity",
+        "language_clarity",
+        "heading_document_structure",
+        "lists_and_instructions",
+        "eligibility_requirements",
+        "required_documents",
+        "deadlines",
+        "contact_information",
+        "application_steps",
+        "alternative_access_methods",
+        "digital_accessibility_indicators",
+        "inclusion_related_barriers"
+      ],
+      "expect_no_score": true,
+      "llm_expected_categories": [],
+      "llm_evaluate": false
+    }
+  ]
+}

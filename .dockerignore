@@ -1,0 +1,17 @@
+.git
+.github
+.vscode
+.venv
+**/__pycache__
+**/*.pyc
+**/*.db
+**/.env
+backend/venv
+backend/test_samanta.db
+backend/e2e_samanta.db
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+frontend/coverage
+docs

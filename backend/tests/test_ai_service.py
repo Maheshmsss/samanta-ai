@@ -25,7 +25,9 @@ def test_mock_analyze_returns_valid_structured_output(db_session):
     assert mode == "mock"
     assert isinstance(result, AIAnalysisOutput)
     assert result.document_summary
-    assert 0.0 <= result.confidence <= 1.0
+    # Intentional Phase 1 change: deterministic results no longer report a
+    # hard-coded, uncalibrated confidence value.
+    assert result.confidence is None
 
 
 def test_mock_analyze_detects_barriers_in_complex_text(db_session):
